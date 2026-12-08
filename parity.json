@@ -12,7 +12,7 @@
     "missing": 0,
     "skippedUpstream": 0,
     "fewerExpectsWithReason": 0,
-    "extraPortTests": 1,
+    "extraPortTests": 3,
     "pairedUpstreamLines": 401,
     "pairedUnchangedLines": 401,
     "problems": 0
@@ -804,6 +804,10 @@
     {
       "file": "test/production.smoke.test.ts",
       "tests": 1
+    },
+    {
+      "file": "test/style.test.ts",
+      "tests": 2
     }
   ]
 }

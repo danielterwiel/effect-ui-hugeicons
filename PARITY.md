@@ -17,7 +17,7 @@ Result: **PASS**
 | missing | 0 |
 | Of the ported and adapted: skipped or todo in the original too | 0 |
 | Fewer expect calls than the original, reason recorded | 0 |
-| Tests only in the port | 1 |
+| Tests only in the port | 3 |
 | Original lines unchanged, files with a counterpart | 100.0% (401 of 401) |
 | Problems | 0 |
 
@@ -40,3 +40,4 @@ Original files without tests that have a counterpart in the port.
 | File | Tests |
 | --- | --- |
 | `test/production.smoke.test.ts` | 1 |
+| `test/style.test.ts` | 2 |
