@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url"
 import { afterAll, describe, expect, it } from "vitest"
 import type { ParityReport, ProblemKind } from "./parity/model.ts"
 import { parseSources } from "./parity/parse.ts"
+import { assignEntries, chainMatches, titlePattern } from "./parity/known-failing.ts"
 import { defaultOptions, runParity } from "./parity/run.ts"
 
 const roots: Array<string> = []
@@ -19,7 +20,7 @@ afterAll(() => {
 const fixture = (files: Record<string, string | object>): string => {
   const root = mkdtempSync(path.join(tmpdir(), "parity-fixture-"))
   roots.push(root)
-  for (const [name, content] of Object.entries(files)) {
+  for (const [name, content] of Object.entries({ "known-failing.json": { tests: [] }, ...files })) {
     const target = path.join(root, name)
     mkdirSync(path.dirname(target), { recursive: true })
     writeFileSync(target, typeof content === "string" ? content : JSON.stringify(content, null, 2))
@@ -521,5 +522,165 @@ describe("more than one pair of folders", () => {
       ["upstream/dialog.test.tsx", "test/dialog.test.tsx"],
       ["characterization/original/icon.test.tsx", "characterization/port/icon.test.tsx"]
     ])
+  })
+})
+
+describe("tests listed in known-failing.json", () => {
+  const sentence = "The port closes a microtask later than the original does."
+  const entry = (extra: object = {}): object => ({
+    file: "test/dialog.test.tsx",
+    titles: ["Dialog", "closes on escape"],
+    class: "timing-differs",
+    reason: sentence,
+    ...extra
+  })
+  const tree = { "upstream/dialog.test.tsx": original, "test/dialog.test.tsx": faithful }
+
+  it("reports a count of 0 in the totals and per file when the ledger is empty", () => {
+    const root = fixture(tree)
+    const report = runParity(defaultOptions(root))
+    expect(report.problems).toEqual([])
+    expect(report.totals).toMatchObject({ knownFailing: 0, knownFailingEntries: 0, knownFailingOutsideOriginals: 0 })
+    expect(report.files[0]?.knownFailing).toBe(0)
+    const markdown = readFileSync(path.join(root, "PARITY.md"), "utf8")
+    expect(markdown).toContain("| failing (listed in known-failing.json) | 0 |")
+    expect(markdown).toContain("| missing | failing (listed) | Only in the port |")
+    expect(markdown).not.toContain("## failing (listed in known-failing.json)")
+  })
+
+  it("counts a listed test in the totals and per file, and lists it with its class and reason in both reports", () => {
+    const root = fixture({ ...tree, "known-failing.json": { tests: [entry()] } })
+    const report = runParity(defaultOptions(root))
+    expect(report.problems).toEqual([])
+    expect(report.totals).toMatchObject({ ported: 2, knownFailing: 1, knownFailingEntries: 1, knownFailingOutsideOriginals: 0 })
+    expect(report.files[0]?.knownFailing).toBe(1)
+    const markdown = readFileSync(path.join(root, "PARITY.md"), "utf8")
+    expect(markdown).toContain("Result: **PASS, with 1 original test(s) failing (1 entry in known-failing.json)**")
+    expect(markdown).toContain("| failing (listed in known-failing.json) | 1 |")
+    expect(markdown).toContain("| `upstream/dialog.test.tsx` | 2 | 2 | 0 | 0 | 0 | 0 | 1 | 0 |")
+    expect(markdown).toContain("## failing (listed in known-failing.json)")
+    expect(markdown).toContain(`| \`upstream/dialog.test.tsx\` | Dialog › closes on escape | timing-differs | ${sentence} |`)
+    const json = JSON.parse(readFileSync(path.join(root, "parity.json"), "utf8"))
+    expect(json.totals.knownFailing).toBe(1)
+    expect(json.files[0].knownFailing).toBe(1)
+    expect(json.files[0].tests[1].knownFailing).toEqual([
+      { index: 0, file: "test/dialog.test.tsx", titles: ["Dialog", "closes on escape"], occurrence: 1, class: "timing-differs", reason: sentence }
+    ])
+    expect(json.files[0].tests[0].knownFailing).toEqual([])
+  })
+
+  it("says the count on the command line", () => {
+    const root = fixture({ ...tree, "known-failing.json": { tests: [entry()] } })
+    const script = path.join(path.dirname(fileURLToPath(import.meta.url)), "parity.ts")
+    const result = spawnSync(process.execPath, [script, "--root", root], { encoding: "utf8" })
+    expect(result.status).toBe(0)
+    expect(result.stdout).toContain("failing (listed in known-failing.json) 1;")
+    expect(result.stdout).toContain("parity: PASS, with 1 original test(s) failing (1 entry in known-failing.json); wrote")
+  })
+
+  it.each([
+    ["not-applicable", { kind: "not-applicable", file: "upstream/dialog.test.tsx", test: "closes on escape", concept: "react-only", reason: "x" }],
+    ["not-exposed", { kind: "not-exposed", file: "upstream/dialog.test.tsx", test: "closes on escape", api: "Dialog.close" }]
+  ])("fails when a test is both listed and marked %s", (status, override) => {
+    const report = run({
+      "upstream/dialog.test.tsx": original,
+      "test/dialog.test.tsx": faithful.replace(/\n  it\('closes on escape'[\s\S]*?\n  \}\)\n/, "\n"),
+      "parity.overrides.json": { overrides: [override] },
+      "known-failing.json": { tests: [entry()] }
+    })
+    expect(kinds(report)).toEqual(["known-failing-conflict"])
+    expect(report.problems[0]).toMatchObject({ file: "upstream/dialog.test.tsx", test: "Dialog › closes on escape" })
+    expect(report.problems[0]?.detail).toContain(`known-failing.json tests[0] lists this test as failing and parity.overrides.json marks it ${status}`)
+  })
+
+  it("fails for a whole file that is not exposed and has a listed test, though the port has no such file", () => {
+    const report = run({
+      ...tree,
+      "upstream/accordion.test.js": "it('opens', () => { expect(1).toBe(1) })\n",
+      "parity.overrides.json": { overrides: [{ kind: "not-exposed", file: "upstream/accordion.test.js", api: "Accordion" }] },
+      "known-failing.json": { tests: [entry({ file: "test/accordion.test.tsx", titles: ["opens"] })] }
+    })
+    expect(kinds(report)).toEqual(["known-failing-conflict"])
+  })
+
+  it("fails when known-failing.json is missing", () => {
+    const root = fixture(tree)
+    rmSync(path.join(root, "known-failing.json"))
+    const report = runParity(defaultOptions(root))
+    expect(kinds(report)).toEqual(["invalid-known-failing"])
+    expect(report.problems[0]).toMatchObject({ file: "known-failing.json", test: "" })
+  })
+
+  it("fails for an entry that is not valid and names it", () => {
+    const report = run({ ...tree, "known-failing.json": { tests: [entry({ reason: "Later." })] } })
+    expect(kinds(report)).toEqual(["invalid-known-failing"])
+    expect(report.problems[0]).toMatchObject({ file: "known-failing.json", test: "tests[0]" })
+    expect(report.totals.knownFailing).toBe(0)
+  })
+
+  it("lists an entry for a test that only the port has apart from the original tests", () => {
+    const root = fixture({
+      ...tree,
+      "test/extra.test.ts": "it('port only', () => { expect(1).toBe(1) })\n",
+      "known-failing.json": { tests: [entry({ file: "test/extra.test.ts", titles: ["port only"], class: "other" })] }
+    })
+    const report = runParity(defaultOptions(root))
+    expect(report.problems).toEqual([])
+    expect(report.totals).toMatchObject({ knownFailing: 0, knownFailingEntries: 1, knownFailingOutsideOriginals: 1 })
+    const markdown = readFileSync(path.join(root, "PARITY.md"), "utf8")
+    expect(markdown).toContain("## Entries in known-failing.json that match no original test")
+    expect(markdown).toContain(`| \`test/extra.test.ts\` | port only | other | ${sentence} |`)
+    expect(markdown).toContain("Result: **PASS, with 0 original test(s) failing (1 entry in known-failing.json)**")
+  })
+
+  it("pairs the rows of an each table with the one test that declares them and counts that test once", () => {
+    const table = "describe('sum', () => {\n  it.each([1, 2, 3])('adds %i', (n) => { expect(n).toBe(1) })\n})\n"
+    const report = run({
+      "upstream/sum.test.ts": table,
+      "test/sum.test.ts": table,
+      "known-failing.json": {
+        tests: [
+          entry({ file: "test/sum.test.ts", titles: ["sum", "adds 2"] }),
+          entry({ file: "test/sum.test.ts", titles: ["sum", "adds 3"] })
+        ]
+      }
+    })
+    expect(report.problems).toEqual([])
+    expect(report.totals).toMatchObject({ knownFailing: 1, knownFailingEntries: 2, knownFailingOutsideOriginals: 0 })
+    expect(report.files[0]?.tests[0]?.knownFailing.map((listed) => listed.titles.at(-1))).toEqual(["adds 2", "adds 3"])
+  })
+
+  it("uses the occurrence to tell tests with the same titles apart", () => {
+    const twice = "it('same', () => { expect(1).toBe(1) })\nit('same', () => { expect(2).toBe(2) })\n"
+    const report = run({
+      "upstream/twice.test.ts": twice,
+      "test/twice.test.ts": twice,
+      "known-failing.json": { tests: [entry({ file: "test/twice.test.ts", titles: ["same"], occurrence: 2 })] }
+    })
+    expect(report.problems).toEqual([])
+    expect(report.files[0]?.tests.map((test) => test.knownFailing.length)).toEqual([0, 1])
+  })
+
+  it("matches a title as it ran against the title as it is written", () => {
+    expect(titlePattern("adds %i and %s").test("adds 1 and two")).toBe(true)
+    expect(titlePattern("adds %i").test("removes 1")).toBe(false)
+    expect(titlePattern("is $a.b wide").test("is 3 wide")).toBe(true)
+    expect(titlePattern("runs in ${mode({ a: 1 })} mode").test("runs in fast mode")).toBe(true)
+    expect(titlePattern("{Component.displayName}").test("Dialog")).toBe(true)
+    expect(titlePattern("100%% of (a|b)").test("100% of (a|b)")).toBe(true)
+    expect(titlePattern("plain.title").test("plainXtitle")).toBe(false)
+    expect(chainMatches(["a", "row %i"], ["a", "row 2"])).toBe(true)
+    expect(chainMatches(["a", "row %i"], ["row 2"])).toBe(false)
+    expect(chainMatches(["a", "row %i"], ["b", "row 2"])).toBe(false)
+  })
+
+  it("prefers a test whose titles are equal over one that only matches as a pattern", () => {
+    const listed = { index: 0, file: "test/a.test.ts", titles: ["row 2"], occurrence: 1, class: "other" as const, reason: sentence }
+    const assignment = assignEntries([listed], [
+      { describes: [], title: "row %i" },
+      { describes: [], title: "row 2" }
+    ])
+    expect([...assignment.byTest.keys()]).toEqual([1])
+    expect(assignEntries([listed], [{ describes: ["x"], title: "row 2" }]).unmatched).toEqual([listed])
   })
 })

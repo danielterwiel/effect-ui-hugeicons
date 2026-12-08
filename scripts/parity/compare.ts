@@ -1,4 +1,7 @@
 import { diffArrays } from "diff"
+import { chainName, problemPlace } from "../ledger/model.ts"
+import type { LedgerEntry, LedgerProblem } from "../ledger/model.ts"
+import { assignEntries } from "./known-failing.ts"
 import type {
   FileResult,
   Override,
@@ -30,6 +33,9 @@ export interface CompareInput {
   readonly overrides: ReadonlyArray<Override>
   readonly overrideProblems: ReadonlyArray<Problem>
   readonly overridesFile: string
+  readonly knownFailing: ReadonlyArray<LedgerEntry>
+  readonly knownFailingProblems: ReadonlyArray<LedgerProblem>
+  readonly knownFailingFile: string
 }
 
 const scriptExtension = /\.(tsx?|jsx?|mts|cts|mjs|cjs)$/
@@ -104,8 +110,19 @@ const emptyCounts = (): Record<Status, number> => ({
 })
 
 export const compareTrees = (input: CompareInput): ParityReport => {
-  const problems: Array<Problem> = [...input.overrideProblems]
+  const problems: Array<Problem> = [
+    ...input.overrideProblems,
+    ...input.knownFailingProblems.map(
+      (problem): Problem => ({
+        kind: "invalid-known-failing",
+        file: input.knownFailingFile,
+        test: problemPlace(problem),
+        detail: problem.detail
+      })
+    )
+  ]
   const used = new Set<number>()
+  const matchedEntries = new Set<number>()
   const files: Array<FileResult> = []
   const supportFiles: Array<SupportFileResult> = []
   const portOnlyFiles: Array<PortOnlyFile> = []
@@ -190,7 +207,8 @@ export const compareTrees = (input: CompareInput): ParityReport => {
           occurrence,
           upstreamLine: upstream.line,
           portLine: port?.line ?? null,
-          skippedUpstream
+          skippedUpstream,
+          knownFailing: []
         }
 
         if (statusOverride !== undefined && statusOverride.kind !== "adapted") {
@@ -289,11 +307,35 @@ export const compareTrees = (input: CompareInput): ParityReport => {
         })
       }
 
+      const portPath = `${pair.portDir}/${counterpart ?? relative}`
+      const assignment = assignEntries(
+        input.knownFailing.filter((entry) =>
+          counterpart === undefined ? stem(entry.file) === stem(portPath) : entry.file === portPath
+        ),
+        upstreamFile.parsed.tests
+      )
+      const listed = results.map((result, index): TestResult => {
+        const entries = assignment.byTest.get(index) ?? []
+        for (const entry of entries) {
+          matchedEntries.add(entry.index)
+          if (result.status === "not-applicable" || result.status === "not-exposed") {
+            problems.push({
+              kind: "known-failing-conflict",
+              file,
+              test: chainName(entry),
+              detail: `${input.knownFailingFile} tests[${entry.index}] lists this test as failing and ${input.overridesFile} marks it ${result.status}; a test is either left out for a recorded reason or kept and failing, not both`
+            })
+          }
+        }
+        return entries.length === 0 ? result : { ...result, knownFailing: entries }
+      })
+
       files.push({
         file,
         portFile: counterpart === undefined ? null : `${pair.portDir}/${counterpart}`,
-        tests: results,
+        tests: listed,
         counts,
+        knownFailing: listed.filter((result) => result.knownFailing.length > 0).length,
         extraPortTests: (portFile?.parsed.tests.length ?? 0) - pairedPortTests,
         upstreamLines: lines.upstreamLines,
         unchangedLines: lines.unchangedLines ?? null,
@@ -333,11 +375,13 @@ export const compareTrees = (input: CompareInput): ParityReport => {
   }
   const count = (status: Status): number => allTests.filter((test) => test.status === status).length
   const paired = files.filter((file) => file.unchangedLines !== null)
+  const outsideOriginals = input.knownFailing.filter((entry) => !matchedEntries.has(entry.index))
 
   return {
     upstreamDir: input.pairs.map((pair) => pair.upstreamDir).join(", "),
     portDir: input.pairs.map((pair) => pair.portDir).join(", "),
     overridesFile: input.overridesFile,
+    knownFailingFile: input.knownFailingFile,
     totals: {
       upstreamFiles: files.length,
       upstreamTests: allTests.length,
@@ -346,6 +390,9 @@ export const compareTrees = (input: CompareInput): ParityReport => {
       notApplicable: count("not-applicable"),
       notExposed: count("not-exposed"),
       missing: count("missing"),
+      knownFailing: allTests.filter((test) => test.knownFailing.length > 0).length,
+      knownFailingEntries: input.knownFailing.length,
+      knownFailingOutsideOriginals: outsideOriginals.length,
       skippedUpstream: allTests.filter((test) => test.skippedUpstream && test.portLine !== null).length,
       fewerExpectsWithReason: allTests.filter((test) => test.fewerExpectsReason !== null).length,
       extraPortTests:
@@ -357,6 +404,7 @@ export const compareTrees = (input: CompareInput): ParityReport => {
     problems,
     files,
     supportFiles,
-    portOnlyFiles
+    portOnlyFiles,
+    knownFailingOutsideOriginals: outsideOriginals
   }
 }

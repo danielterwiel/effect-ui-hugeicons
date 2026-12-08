@@ -399,3 +399,88 @@ describe("HugeiconsIcon over time", () => {
     expect(container.querySelector("svg")).toBeNull()
   })
 })
+
+describe("HugeiconsIcon with unusual values", () => {
+  it("writes NaN as text, from a size that is not a number with absoluteStrokeWidth", () => {
+    const { container } = render(<HugeiconsIcon icon={twoPaths} size="2em" strokeWidth={1} absoluteStrokeWidth />)
+    expect(svgOf(container).getAttribute("stroke-width")).toBe("NaN")
+    expect(svgOf(container).children[0]?.getAttribute("stroke-width")).toBe("NaN")
+  })
+
+  it("writes NaN as text on a data attribute", () => {
+    const { container } = render(<HugeiconsIcon icon={twoPaths} {...({ "data-nan": Number.NaN } as object)} />)
+    expect(svgOf(container).getAttribute("data-nan")).toBe("NaN")
+  })
+
+  it("writes objects, arrays and bigints as their text", () => {
+    const { container } = render(<HugeiconsIcon icon={twoPaths} {...({ "data-o": { a: 1 }, "data-a": [1, 2], "data-b": BigInt(10) } as object)} />)
+    expect(shapeOf(svgOf(container)).attributes).toMatchObject({ "data-o": "[object Object]", "data-a": "1,2", "data-b": "10" })
+  })
+
+  it("writes cssFloat as float", () => {
+    const { container } = render(<HugeiconsIcon icon={twoPaths} style={{ cssFloat: "left" } as never} />)
+    expect((svgOf(container) as SVGElement).style.getPropertyValue("float")).toBe("left")
+  })
+
+  it("ignores a style value with !important", () => {
+    const { container } = render(<HugeiconsIcon icon={twoPaths} style={{ color: "red !important", top: 1 } as never} />)
+    expect((svgOf(container) as SVGElement).style.getPropertyValue("color")).toBe("")
+    expect((svgOf(container) as SVGElement).style.getPropertyValue("top")).toBe("1px")
+  })
+
+  it("writes htmlFor as for", () => {
+    const { container } = render(<HugeiconsIcon icon={twoPaths} {...({ htmlFor: "x" } as object)} />)
+    expect(svgOf(container).getAttribute("for")).toBe("x")
+    expect(svgOf(container).hasAttribute("htmlFor")).toBe(false)
+  })
+
+  it("writes the hidden attribute for hidden strings", () => {
+    const until = render(<HugeiconsIcon icon={twoPaths} {...({ hidden: "until-found" } as object)} />)
+    expect(svgOf(until.container).getAttribute("hidden")).toBe("")
+    cleanup()
+    const other = render(<HugeiconsIcon icon={twoPaths} {...({ hidden: "yes" } as object)} />)
+    expect(svgOf(other.container).getAttribute("hidden")).toBe("")
+  })
+})
+
+describe("HugeiconsIcon ref and event handlers", () => {
+  it("gives the svg to an object ref, and null when it unmounts", () => {
+    const ref: { current: SVGSVGElement | null } = { current: null }
+    const { container, unmount } = render(<HugeiconsIcon icon={twoPaths} ref={ref} />)
+    expect(ref.current).toBe(svgOf(container))
+    unmount()
+    expect(ref.current).toBeNull()
+  })
+
+  it("gives the svg to a function ref, and null when it unmounts", () => {
+    const seen: Array<Element | null> = []
+    const { container, unmount } = render(<HugeiconsIcon icon={twoPaths} ref={(node: SVGSVGElement | null) => void seen.push(node)} />)
+    expect(seen).toEqual([svgOf(container)])
+    unmount()
+    expect(seen).toEqual([expect.anything(), null])
+  })
+
+  it("calls onClick once for a click on the svg", () => {
+    let calls = 0
+    const { container } = render(<HugeiconsIcon icon={twoPaths} onClick={() => void (calls += 1)} />)
+    svgOf(container).dispatchEvent(new MouseEvent("click", { bubbles: true }))
+    expect(calls).toBe(1)
+  })
+
+  it("calls onClick for a click on an icon element inside the svg", () => {
+    let calls = 0
+    const { container } = render(<HugeiconsIcon icon={twoPaths} onClick={() => void (calls += 1)} />)
+    svgOf(container).children[0]?.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+    expect(calls).toBe(1)
+  })
+
+  it("calls onKeyDown and onPointerDown handlers", () => {
+    const seen: Array<string> = []
+    const { container } = render(
+      <HugeiconsIcon icon={twoPaths} tabIndex={0} onKeyDown={() => void seen.push("key")} onPointerDown={() => void seen.push("pointer")} />
+    )
+    svgOf(container).dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }))
+    svgOf(container).dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }))
+    expect(seen).toEqual(["key", "pointer"])
+  })
+})

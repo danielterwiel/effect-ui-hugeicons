@@ -12,7 +12,7 @@ const Host = Html.component({
 }).make({
   init: () => null,
   update: ($) => $.model,
-  view: (h) => HugeiconsIcon(h, { icon: h.props.icon, ...(h.props.rest as object) } as HugeiconsIconProps)
+  view: (h) => HugeiconsIcon(h, { icon: h.props.icon, ...(h.props.rest as object) } as never)
 })
 
 export const renderSvg = (icon: HugeiconsIconProps["icon"], rest: object): Element => {

@@ -55,13 +55,14 @@ const isUnitless = (name: string): boolean => unitless.has(name.replace(prefixed
 
 export const styleValue = (name: string, value: StyleValue): string | undefined => {
   if (value === null || value === undefined || typeof value === "boolean" || value === "") return undefined
-  if (typeof value === "string") return value.trim()
+  if (typeof value === "string") return !name.startsWith("--") && value.includes("!important") ? undefined : value.trim()
   if (name.startsWith("--") || value === 0 || isUnitless(name)) return String(value)
   return `${value}px`
 }
 
 const hyphenate = (name: string): string => {
   if (name.startsWith("--")) return name
+  if (name === "cssFloat") return "float"
   const text = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
   return text.startsWith("ms-") ? `-${text}` : text
 }

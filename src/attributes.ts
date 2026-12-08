@@ -79,6 +79,7 @@ const camel = (name: string): string => name.replace(/-([a-z])/g, (_, letter: st
 
 const renamed: Readonly<Record<string, string>> = {
   className: "class",
+  htmlFor: "for",
   tabIndex: "tabindex",
   crossOrigin: "crossorigin",
   xlinkActuate: "xlink:actuate",
@@ -125,13 +126,13 @@ export const attributeName = (name: string): string => renamed[name] ?? name
 
 export const attributeValue = (name: string, value: unknown): string | undefined => {
   if (value === null || value === undefined) return undefined
-  if (typeof value === "string") return value
-  if (typeof value === "number") return Number.isNaN(value) ? undefined : String(value)
+  if (typeof value === "function" || typeof value === "symbol") return undefined
   if (typeof value === "boolean") {
     if (booleanish.has(name) || name.startsWith("aria-") || name.startsWith("data-")) return String(value)
     return boolean.has(name) && value ? "" : undefined
   }
-  return undefined
+  if (boolean.has(name)) return value ? "" : undefined
+  return String(value)
 }
 
 export const isAttribute = (name: string): boolean => !notAttributes.has(name)

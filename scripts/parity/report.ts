@@ -1,3 +1,5 @@
+import { chainName } from "../ledger/model.ts"
+import type { LedgerEntry } from "../ledger/model.ts"
 import { displayName } from "./compare.ts"
 import type { FileResult, ParityReport, TestResult } from "./model.ts"
 
@@ -55,6 +57,23 @@ const testsCell = (group: Group): string => {
   return `${group.tests.length}: ${names.join("; ")}${rest > 0 ? `; and ${rest} more (see parity.json)` : ""}`
 }
 
+const failingLabel = (report: ParityReport): string => `failing (listed in ${report.knownFailingFile})`
+
+export const resultLine = (report: ParityReport): string => {
+  const totals = report.totals
+  if (totals.problems > 0) {
+    return "FAIL"
+  }
+  if (totals.knownFailingEntries === 0) {
+    return "PASS"
+  }
+  return `PASS, with ${totals.knownFailing} original test(s) failing (${totals.knownFailingEntries} ${
+    totals.knownFailingEntries === 1 ? "entry" : "entries"
+  } in ${report.knownFailingFile})`
+}
+
+const entryRow = (file: string, entry: LedgerEntry): Array<string> => [code(file), chainName(entry), entry.class, entry.reason]
+
 export const renderMarkdown = (report: ParityReport): string => {
   const totals = report.totals
   const sections: Array<string> = []
@@ -63,9 +82,9 @@ export const renderMarkdown = (report: ParityReport): string => {
     [
       "# Parity with the original tests",
       "",
-      `Written by \`bun run parity\` from \`${report.upstreamDir}/\` (originals) and \`${report.portDir}/\` (port). Do not edit by hand: reasons live in \`${report.overridesFile}\`.`,
+      `Written by \`bun run parity\` from \`${report.upstreamDir}/\` (originals) and \`${report.portDir}/\` (port). Do not edit by hand: reasons live in \`${report.overridesFile}\` and \`${report.knownFailingFile}\`.`,
       "",
-      `Result: **${totals.problems === 0 ? "PASS" : "FAIL"}**`
+      `Result: **${resultLine(report)}**`
     ].join("\n")
   )
 
@@ -83,6 +102,9 @@ export const renderMarkdown = (report: ParityReport): string => {
           ["not-applicable (reason recorded)", number(totals.notApplicable)],
           ["not-exposed (API named)", number(totals.notExposed)],
           ["missing", number(totals.missing)],
+          [failingLabel(report), number(totals.knownFailing)],
+          [`Entries in ${report.knownFailingFile}`, number(totals.knownFailingEntries)],
+          [`Entries in ${report.knownFailingFile} that match no original test`, number(totals.knownFailingOutsideOriginals)],
           ["Of the ported and adapted: skipped or todo in the original too", number(totals.skippedUpstream)],
           ["Fewer expect calls than the original, reason recorded", number(totals.fewerExpectsWithReason)],
           ["Tests only in the port", number(totals.extraPortTests)],
@@ -124,6 +146,7 @@ export const renderMarkdown = (report: ParityReport): string => {
               "not-applicable",
               "not-exposed",
               "missing",
+              "failing (listed)",
               "Only in the port",
               "Lines unchanged",
               "Code outside the tests"
@@ -136,6 +159,7 @@ export const renderMarkdown = (report: ParityReport): string => {
               String(file.counts["not-applicable"]),
               String(file.counts["not-exposed"]),
               String(file.counts.missing),
+              String(file.knownFailing),
               String(file.extraPortTests),
               file.unchangedLines === null
                 ? "no counterpart"
@@ -145,6 +169,34 @@ export const renderMarkdown = (report: ParityReport): string => {
           )
     ].join("\n")
   )
+
+  const failing = report.files.flatMap((file) => file.tests.flatMap((test) => test.knownFailing.map((entry) => entryRow(file.file, entry))))
+  if (failing.length > 0) {
+    sections.push(
+      [
+        `## ${failingLabel(report)}`,
+        "",
+        "These original tests fail in the port. They run on every `bun run test` and stay red; each entry is a debt, not a pass.",
+        "",
+        table(["Original file", "Test", "Class", "Reason"], failing)
+      ].join("\n")
+    )
+  }
+
+  if (report.knownFailingOutsideOriginals.length > 0) {
+    sections.push(
+      [
+        `## Entries in ${report.knownFailingFile} that match no original test`,
+        "",
+        "Failing tests that only the port has, or that this report could not pair with an original by file and titles.",
+        "",
+        table(
+          ["Test file", "Test", "Class", "Reason"],
+          report.knownFailingOutsideOriginals.map((entry) => entryRow(entry.file, entry))
+        )
+      ].join("\n")
+    )
+  }
 
   const adapted = groupBy(report, (test) => (test.status === "adapted" ? (test.reason ?? "NO REASON RECORDED") : undefined))
   if (adapted.length > 0) {

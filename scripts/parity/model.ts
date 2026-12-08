@@ -1,3 +1,5 @@
+import type { LedgerEntry } from "../ledger/model.ts"
+
 export interface TestCase {
   readonly describes: ReadonlyArray<string>
   readonly title: string
@@ -55,6 +57,8 @@ export type ProblemKind =
   | "invalid-override"
   | "syntax-error"
   | "no-originals"
+  | "invalid-known-failing"
+  | "known-failing-conflict"
 
 export interface Problem {
   readonly kind: ProblemKind
@@ -78,6 +82,7 @@ export interface TestResult {
   readonly portExpects: number | null
   readonly fewerExpectsReason: string | null
   readonly skippedUpstream: boolean
+  readonly knownFailing: ReadonlyArray<LedgerEntry>
 }
 
 export interface FileResult {
@@ -85,6 +90,7 @@ export interface FileResult {
   readonly portFile: string | null
   readonly tests: ReadonlyArray<TestResult>
   readonly counts: Readonly<Record<Status, number>>
+  readonly knownFailing: number
   readonly extraPortTests: number
   readonly upstreamLines: number
   readonly unchangedLines: number | null
@@ -110,6 +116,9 @@ export interface Totals {
   readonly notApplicable: number
   readonly notExposed: number
   readonly missing: number
+  readonly knownFailing: number
+  readonly knownFailingEntries: number
+  readonly knownFailingOutsideOriginals: number
   readonly skippedUpstream: number
   readonly fewerExpectsWithReason: number
   readonly extraPortTests: number
@@ -122,9 +131,11 @@ export interface ParityReport {
   readonly upstreamDir: string
   readonly portDir: string
   readonly overridesFile: string
+  readonly knownFailingFile: string
   readonly totals: Totals
   readonly problems: ReadonlyArray<Problem>
   readonly files: ReadonlyArray<FileResult>
   readonly supportFiles: ReadonlyArray<SupportFileResult>
   readonly portOnlyFiles: ReadonlyArray<PortOnlyFile>
+  readonly knownFailingOutsideOriginals: ReadonlyArray<LedgerEntry>
 }

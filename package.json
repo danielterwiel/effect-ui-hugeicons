@@ -22,7 +22,8 @@
   },
   "scripts": {
     "typecheck": "node node_modules/typescript/bin/tsc -p tsconfig.json && node node_modules/typescript/bin/tsc -p tsconfig.build.json --noEmit && node node_modules/typescript/bin/tsc -p tsconfig.test.json",
-    "test": "vitest run",
+    "test": "node scripts/test.ts",
+    "known-failing": "node scripts/known-failing.ts",
     "test:port": "vitest run --project port",
     "test:kit": "vitest run --project kit --project kit-dom",
     "parity": "node scripts/parity.ts --pair characterization:test",

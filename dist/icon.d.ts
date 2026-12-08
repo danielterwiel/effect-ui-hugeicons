@@ -1,3 +1,4 @@
+import { type View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 import { type AttributeValue } from "./attributes.js";
 import type { StyleRecord } from "./style.js";
@@ -23,7 +24,6 @@ export interface SvgAttributes {
     readonly strokeLinejoin?: "miter" | "round" | "bevel" | "inherit" | undefined;
     readonly strokeOpacity?: string | number | undefined;
     readonly strokeDasharray?: string | number | undefined;
-    readonly strokeDashoffset?: string | number | undefined;
     readonly strokeMiterlimit?: string | number | undefined;
     readonly fillOpacity?: string | number | undefined;
     readonly fillRule?: "nonzero" | "evenodd" | "inherit" | undefined;
@@ -35,10 +35,45 @@ export interface SvgAttributes {
     readonly display?: string | undefined;
     readonly visibility?: string | undefined;
     readonly xmlns?: string | undefined;
+    readonly x?: string | number | undefined;
+    readonly y?: string | number | undefined;
+    readonly href?: string | undefined;
+    readonly filter?: string | undefined;
+    readonly shapeRendering?: string | undefined;
+    readonly cursor?: string | undefined;
+    readonly vectorEffect?: string | undefined;
+    readonly transformOrigin?: string | undefined;
+    readonly strokeDashoffset?: string | number | undefined;
+    readonly htmlFor?: string | undefined;
+    readonly hidden?: boolean | string | undefined;
     readonly [attribute: `aria-${string}`]: AttributeValue;
     readonly [attribute: `data-${string}`]: AttributeValue;
 }
-export interface HugeiconsIconProps extends SvgAttributes {
+export type IconRef = {
+    current: SVGSVGElement | null;
+} | ((node: SVGSVGElement | null) => void);
+declare const eventNames: {
+    readonly onClick: "click";
+    readonly onDoubleClick: "dblclick";
+    readonly onContextMenu: "contextmenu";
+    readonly onMouseDown: "mousedown";
+    readonly onMouseUp: "mouseup";
+    readonly onPointerDown: "pointerdown";
+    readonly onPointerMove: "pointermove";
+    readonly onPointerUp: "pointerup";
+    readonly onPointerCancel: "pointercancel";
+    readonly onPointerEnter: "pointerenter";
+    readonly onPointerLeave: "pointerleave";
+    readonly onKeyDown: "keydown";
+    readonly onKeyUp: "keyup";
+    readonly onFocus: "focus";
+    readonly onBlur: "blur";
+};
+type EventProps<Msg> = {
+    readonly [K in keyof typeof eventNames]?: View.Handler<Msg, Html.SvgEvents[(typeof eventNames)[K]]> | undefined;
+};
+export interface HugeiconsIconProps<Msg = unknown> extends SvgAttributes, EventProps<Msg> {
+    readonly ref?: IconRef | undefined;
     readonly icon: IconSvgElement;
     readonly altIcon?: IconSvgElement | undefined;
     readonly showAlt?: boolean | undefined;
@@ -52,4 +87,8 @@ export interface HugeiconsIconProps extends SvgAttributes {
     readonly className?: string | undefined;
     readonly style?: StyleRecord | undefined;
 }
-export declare const HugeiconsIcon: <Msg>(h: Html.H<Msg>, { color, size, strokeWidth, absoluteStrokeWidth, className, altIcon, showAlt, icon, primaryColor, secondaryColor, disableSecondaryOpacity, ...rest }: HugeiconsIconProps) => Html.SvgElement<Msg, never, SVGSVGElement, "svg">;
+export interface HugeiconsProps<Msg = unknown> extends Omit<HugeiconsIconProps<Msg>, "icon"> {
+    readonly icon?: IconSvgElement | undefined;
+}
+export declare const HugeiconsIcon: <Msg>(h: Html.H<Msg>, { ref, color, size, strokeWidth, absoluteStrokeWidth, className, altIcon, showAlt, icon, primaryColor, secondaryColor, disableSecondaryOpacity, ...rest }: HugeiconsIconProps<Msg>) => Html.SvgElement<Msg, never, SVGSVGElement, "svg">;
+export {};

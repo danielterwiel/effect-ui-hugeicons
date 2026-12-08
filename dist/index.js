@@ -1,3 +1,5 @@
+import { Effect, Equal, Schema, Stream } from "effect";
+import { Component, Mount } from "effect/ui";
 // src/style.ts
 var unitless = /* @__PURE__ */ new Set([
 	"animationIterationCount",
@@ -49,12 +51,13 @@ var prefixed = /^(Webkit|Moz|ms|O)(?=[A-Z])/;
 var isUnitless = (name) => unitless.has(name.replace(prefixed, "").replace(/^[A-Z]/, (c) => c.toLowerCase()));
 var styleValue = (name, value) => {
 	if (value === null || value === void 0 || typeof value === "boolean" || value === "") return void 0;
-	if (typeof value === "string") return value.trim();
+	if (typeof value === "string") return !name.startsWith("--") && value.includes("!important") ? void 0 : value.trim();
 	if (name.startsWith("--") || value === 0 || isUnitless(name)) return String(value);
 	return `${value}px`;
 };
 var hyphenate = (name) => {
 	if (name.startsWith("--")) return name;
+	if (name === "cssFloat") return "float";
 	const text = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 	return text.startsWith("ms-") ? `-${text}` : text;
 };
@@ -151,6 +154,7 @@ var hyphenated = [
 var camel = (name) => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 var renamed = {
 	className: "class",
+	htmlFor: "for",
 	tabIndex: "tabindex",
 	crossOrigin: "crossorigin",
 	xlinkActuate: "xlink:actuate",
@@ -194,12 +198,13 @@ var notAttributes = /* @__PURE__ */ new Set([
 var attributeName = (name) => renamed[name] ?? name;
 var attributeValue = (name, value) => {
 	if (value === null || value === void 0) return void 0;
-	if (typeof value === "string") return value;
-	if (typeof value === "number") return Number.isNaN(value) ? void 0 : String(value);
+	if (typeof value === "function" || typeof value === "symbol") return void 0;
 	if (typeof value === "boolean") {
 		if (booleanish.has(name) || name.startsWith("aria-") || name.startsWith("data-")) return String(value);
 		return boolean.has(name) && value ? "" : void 0;
 	}
+	if (boolean.has(name)) return value ? "" : void 0;
+	return String(value);
 };
 var isAttribute = (name) => !notAttributes.has(name);
 var styleOf = (value) => typeof value === "object" && value !== null ? styleText(value) : void 0;
@@ -215,6 +220,40 @@ var attributesOf = (record) => {
 	return out;
 };
 // src/icon.ts
+var eventNames = {
+	onClick: "click",
+	onDoubleClick: "dblclick",
+	onContextMenu: "contextmenu",
+	onMouseDown: "mousedown",
+	onMouseUp: "mouseup",
+	onPointerDown: "pointerdown",
+	onPointerMove: "pointermove",
+	onPointerUp: "pointerup",
+	onPointerCancel: "pointercancel",
+	onPointerEnter: "pointerenter",
+	onPointerLeave: "pointerleave",
+	onKeyDown: "keydown",
+	onKeyUp: "keyup",
+	onFocus: "focus",
+	onBlur: "blur"
+};
+var assign = (ref, node) => {
+	if (typeof ref === "function") ref(node);
+	else ref.current = node;
+};
+var RefMount = Mount.make("HugeiconsIconRef", { args: { ref: Schema.Any } }, (node, args, changes) => Effect.gen(function* () {
+	let current = args.ref;
+	assign(current, node);
+	yield* Effect.addFinalizer(() => Effect.sync(() => assign(current, null)));
+	yield* Stream.runForEach(changes, (next) => Effect.sync(() => {
+		const ref = next.ref;
+		if (ref === current) return;
+		assign(current, null);
+		current = ref;
+		assign(current, node);
+	}));
+	return Component.noop;
+}));
 var defaultAttributes = {
 	xmlns: "http://www.w3.org/2000/svg",
 	width: 24,
@@ -235,7 +274,7 @@ var opacityOrder = ([, a], [, b]) => {
 	const hasOpacityA = a.opacity !== void 0;
 	return b.opacity !== void 0 ? 1 : hasOpacityA ? -1 : 0;
 };
-var HugeiconsIcon = (h, { color = "currentColor", size = 24, strokeWidth, absoluteStrokeWidth = false, className = "", altIcon, showAlt = false, icon, primaryColor, secondaryColor, disableSecondaryOpacity = false, ...rest }) => {
+var HugeiconsIcon = (h, { ref, color = "currentColor", size = 24, strokeWidth, absoluteStrokeWidth = false, className = "", altIcon, showAlt = false, icon, primaryColor, secondaryColor, disableSecondaryOpacity = false, ...rest }) => {
 	const calculatedStrokeWidth = strokeWidth !== void 0 ? absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth : void 0;
 	const strokeProps = calculatedStrokeWidth !== void 0 ? {
 		strokeWidth: calculatedStrokeWidth,
@@ -261,6 +300,15 @@ var HugeiconsIcon = (h, { color = "currentColor", size = 24, strokeWidth, absolu
 			opacity: pathOpacity
 		}));
 	});
-	return h.svg.attrs(attributes).children(children);
+	let svg = h.svg.attrs(attributes);
+	for (const name of Object.keys(eventNames)) {
+		const handler = rest[name];
+		if (handler !== void 0) svg = svg.on(eventNames[name], handler);
+	}
+	if (ref !== void 0) {
+		if (typeof ref === "object") Equal.byReferenceUnsafe(ref);
+		svg = svg.onMount(RefMount({ ref }));
+	}
+	return svg.children(children);
 };
 export { HugeiconsIcon };

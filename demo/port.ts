@@ -1,7 +1,7 @@
 import { Effect, Schema, Scope } from "effect"
 import { UiSchema } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
-import { HugeiconsIcon, type HugeiconsIconProps } from "../src/index.ts"
+import { HugeiconsIcon } from "../src/index.ts"
 import { darkColors, gallery, lightColors, pageCss, rows } from "./shared.ts"
 
 const Message = UiSchema.TaggedEnum({ ClickedToggle: {} })
@@ -24,7 +24,7 @@ const Demo = Html.component({
         rows.map((row) =>
           h.div.key(row.label).class("row").children(
             h.el("b").children(row.label),
-            gallery.map((entry) => HugeiconsIcon(h, { icon: entry.icon, ...(row.props as object) } as HugeiconsIconProps))
+            gallery.map((entry) => HugeiconsIcon(h, { icon: entry.icon, ...(row.props as object) } as never))
           )
         )
       )

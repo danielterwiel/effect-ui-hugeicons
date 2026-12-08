@@ -6,11 +6,11 @@ Result: **PASS**
 
 | Measure | Count |
 | --- | --- |
-| Laws (oracle properties) | 9 |
-| Models (one for each law) | 9 |
+| Laws (oracle properties) | 10 |
+| Models (one for each law) | 10 |
 | Files | 1 |
-| Tests the laws registered | 81 |
-| Passed | 81 |
+| Tests the laws registered | 90 |
+| Passed | 90 |
 | Failed | 0 |
 
 ## Laws
@@ -26,3 +26,4 @@ Result: **PASS**
 | `hugeicons.attribute-values` | `laws/hugeicons.oracle.test.ts` | 9 | 9 | 0 |
 | `hugeicons.style-values` | `laws/hugeicons.oracle.test.ts` | 9 | 9 | 0 |
 | `hugeicons.alt-icon` | `laws/hugeicons.oracle.test.ts` | 9 | 9 | 0 |
+| `hugeicons.ref-and-events` | `laws/hugeicons.oracle.test.ts` | 9 | 9 | 0 |

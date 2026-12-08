@@ -2,6 +2,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { compareTrees } from "./compare.ts"
 import type { Pair, TreeFile } from "./compare.ts"
+import { loadLedger } from "../ledger/load.ts"
+import { ledgerFileName } from "../ledger/model.ts"
 import type { ParityReport } from "./model.ts"
 import { loadOverrides } from "./overrides.ts"
 import { parseSources } from "./parse.ts"
@@ -11,6 +13,7 @@ export interface ParityOptions {
   readonly root: string
   readonly pairs: ReadonlyArray<{ readonly upstream: string; readonly port: string }>
   readonly overrides: string
+  readonly knownFailing: string
   readonly markdown: string
   readonly json: string
 }
@@ -19,6 +22,7 @@ export const defaultOptions = (root: string): ParityOptions => ({
   root,
   pairs: [{ upstream: "upstream", port: "test" }],
   overrides: "parity.overrides.json",
+  knownFailing: ledgerFileName,
   markdown: "PARITY.md",
   json: "parity.json"
 })
@@ -79,11 +83,16 @@ export const computeParity = (options: ParityOptions): ParityReport => {
   }))
   const overridesPath = path.join(options.root, options.overrides)
   const loaded = loadOverrides(existsSync(overridesPath) ? readFileSync(overridesPath, "utf8") : undefined, posix(options.overrides))
+  const ledgerPath = path.join(options.root, options.knownFailing)
+  const ledger = loadLedger(existsSync(ledgerPath) ? readFileSync(ledgerPath, "utf8") : undefined)
   return compareTrees({
     pairs,
     overrides: loaded.overrides,
     overrideProblems: loaded.problems,
-    overridesFile: posix(options.overrides)
+    overridesFile: posix(options.overrides),
+    knownFailing: ledger.entries,
+    knownFailingProblems: ledger.problems,
+    knownFailingFile: posix(options.knownFailing)
   })
 }
 

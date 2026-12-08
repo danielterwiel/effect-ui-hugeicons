@@ -62,6 +62,9 @@ export const variants: Readonly<Record<string, Props>> = {
     "aria-valuenow": 0,
     suppressHydrationWarning: true
   },
+  nan: { size: "2em", strokeWidth: 1, absoluteStrokeWidth: true, "data-nan": "$NaN" },
+  objects: { "data-o": { a: 1 }, "data-a": [1, 2], "data-b": "$10n", htmlFor: "x", hidden: "until-found" },
+  cssFloat: { style: { cssFloat: "left", color: "red !important", top: 1 } },
   everything: {
     size: 14,
     strokeWidth: 1.25,
@@ -80,9 +83,12 @@ export const variants: Readonly<Record<string, Props>> = {
 
 export const variantNames: ReadonlyArray<string> = Object.keys(variants)
 
+const revive = (value: unknown): unknown => (value === "$NaN" ? Number.NaN : value === "$10n" ? BigInt(10) : value)
+
 export const propsOf = (variant: string): Props => {
   const found = variants[variant]
   if (found === undefined) throw new Error(`no variant named ${variant}`)
-  const { altIconName, ...rest } = found
+  const { altIconName, ...revived } = found
+  const rest = Object.fromEntries(Object.entries(revived).map(([name, value]) => [name, revive(value)]))
   return typeof altIconName === "string" ? { ...rest, altIcon: iconOf(altIconName) } : rest
 }

@@ -1,5 +1,5 @@
 {
-  "run": "76d2678a351f",
+  "run": "6752b52936a1",
   "inputs": "3 source files, 1 oracle files, 0 ordinary test files, 0 authored mutants, seed 1, pool threads",
   "seed": 1,
   "sources": [
@@ -11,24 +11,145 @@
   "baseline": [
     {
       "file": "laws/hugeicons.oracle.test.ts",
-      "passed": 81,
+      "passed": 90,
       "failed": 0,
       "skipped": 0
     }
   ],
-  "total": 170,
-  "killed": 156,
+  "total": 231,
+  "killed": 203,
   "outcomes": {
-    "killed": 156,
-    "survived": 11,
-    "setup-error": 1,
-    "unreached": 2
+    "killed": 203,
+    "survived": 22,
+    "unreached": 5,
+    "setup-error": 1
   },
   "gaps": [
     {
+      "id": "icon.ts:M5",
+      "source": "src/icon.ts",
+      "line": 61,
+      "function": "eventNames",
+      "operator": "field-drop",
+      "original": "onMouseUp: \"mouseup\"",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M7",
+      "source": "src/icon.ts",
+      "line": 63,
+      "function": "eventNames",
+      "operator": "field-drop",
+      "original": "onPointerMove: \"pointermove\"",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
       "id": "icon.ts:M10",
       "source": "src/icon.ts",
-      "line": 72,
+      "line": 66,
+      "function": "eventNames",
+      "operator": "field-drop",
+      "original": "onPointerEnter: \"pointerenter\"",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M21",
+      "source": "src/icon.ts",
+      "line": 105,
+      "function": "RefMount",
+      "operator": "field-drop",
+      "original": "args: { ref: Schema.Any }",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M22",
+      "source": "src/icon.ts",
+      "line": 105,
+      "function": "RefMount",
+      "operator": "field-drop",
+      "original": "ref: Schema.Any",
+      "replacement": "",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M30",
+      "source": "src/icon.ts",
+      "line": 113,
+      "function": "RefMount",
+      "operator": "if-true",
+      "original": "ref === current",
+      "replacement": "true",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M31",
+      "source": "src/icon.ts",
+      "line": 113,
+      "function": "RefMount",
+      "operator": "if-false",
+      "original": "ref === current",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M32",
+      "source": "src/icon.ts",
+      "line": 113,
+      "function": "RefMount",
+      "operator": "binary-swap",
+      "original": "===",
+      "replacement": "!==",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M33",
+      "source": "src/icon.ts",
+      "line": 114,
+      "function": "RefMount",
+      "operator": "delete-call",
+      "original": "assign(current, null)",
+      "replacement": ";",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M34",
+      "source": "src/icon.ts",
+      "line": 116,
+      "function": "RefMount",
+      "operator": "delete-call",
+      "original": "assign(current, node)",
+      "replacement": ";",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M35",
+      "source": "src/icon.ts",
+      "line": 118,
+      "function": "RefMount",
+      "operator": "return-undefined",
+      "original": "Component.noop",
+      "replacement": "undefined",
+      "outcome": "unreached",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M45",
+      "source": "src/icon.ts",
+      "line": 134,
       "function": "childAttributes",
       "operator": "if-true",
       "original": "value !== undefined",
@@ -37,9 +158,64 @@
       "detail": null
     },
     {
-      "id": "attributes.ts:M18",
+      "id": "icon.ts:M84",
+      "source": "src/icon.ts",
+      "line": 208,
+      "function": "HugeiconsIcon",
+      "operator": "if-true",
+      "original": "handler !== undefined",
+      "replacement": "true",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M91",
+      "source": "src/icon.ts",
+      "line": 211,
+      "function": "HugeiconsIcon",
+      "operator": "if-true",
+      "original": "typeof ref === \"object\"",
+      "replacement": "true",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M92",
+      "source": "src/icon.ts",
+      "line": 211,
+      "function": "HugeiconsIcon",
+      "operator": "if-false",
+      "original": "typeof ref === \"object\"",
+      "replacement": "false",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M93",
+      "source": "src/icon.ts",
+      "line": 211,
+      "function": "HugeiconsIcon",
+      "operator": "binary-swap",
+      "original": "===",
+      "replacement": "!==",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "icon.ts:M94",
+      "source": "src/icon.ts",
+      "line": 211,
+      "function": "HugeiconsIcon",
+      "operator": "delete-call",
+      "original": "Equal.byReferenceUnsafe(ref)",
+      "replacement": ";",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "attributes.ts:M19",
       "source": "src/attributes.ts",
-      "line": 95,
+      "line": 96,
       "function": "renamed",
       "operator": "value-undefined",
       "original": "hyphenated.map((name) => [camel(name), name])",
@@ -48,42 +224,9 @@
       "detail": "undefined is not iterable"
     },
     {
-      "id": "attributes.ts:M22",
+      "id": "attributes.ts:M55",
       "source": "src/attributes.ts",
-      "line": 127,
-      "function": "attributeValue",
-      "operator": "if-false",
-      "original": "value === null || value === undefined",
-      "replacement": "false",
-      "outcome": "survived",
-      "detail": null
-    },
-    {
-      "id": "attributes.ts:M23",
-      "source": "src/attributes.ts",
-      "line": 127,
-      "function": "attributeValue",
-      "operator": "binary-swap",
-      "original": "||",
-      "replacement": "&&",
-      "outcome": "survived",
-      "detail": null
-    },
-    {
-      "id": "attributes.ts:M36",
-      "source": "src/attributes.ts",
-      "line": 130,
-      "function": "attributeValue",
-      "operator": "if-true",
-      "original": "typeof value === \"boolean\"",
-      "replacement": "true",
-      "outcome": "survived",
-      "detail": null
-    },
-    {
-      "id": "attributes.ts:M53",
-      "source": "src/attributes.ts",
-      "line": 140,
+      "line": 141,
       "function": "styleOf",
       "operator": "binary-swap",
       "original": "&&",
@@ -92,9 +235,9 @@
       "detail": null
     },
     {
-      "id": "attributes.ts:M64",
+      "id": "attributes.ts:M66",
       "source": "src/attributes.ts",
-      "line": 147,
+      "line": 148,
       "function": "attributesOf",
       "operator": "if-true",
       "original": "value !== undefined",
@@ -103,9 +246,9 @@
       "detail": null
     },
     {
-      "id": "attributes.ts:M69",
+      "id": "attributes.ts:M71",
       "source": "src/attributes.ts",
-      "line": 150,
+      "line": 151,
       "function": "attributesOf",
       "operator": "if-true",
       "original": "style !== undefined",
@@ -125,9 +268,20 @@
       "detail": null
     },
     {
-      "id": "style.ts:M35",
+      "id": "style.ts:M19",
       "source": "src/style.ts",
-      "line": 66,
+      "line": 58,
+      "function": "styleValue",
+      "operator": "value-undefined",
+      "original": "name.startsWith(\"--\")",
+      "replacement": "undefined",
+      "outcome": "survived",
+      "detail": null
+    },
+    {
+      "id": "style.ts:M43",
+      "source": "src/style.ts",
+      "line": 67,
       "function": "hyphenate",
       "operator": "value-undefined",
       "original": "text.startsWith(\"ms-\")",
@@ -136,9 +290,9 @@
       "detail": null
     },
     {
-      "id": "style.ts:M36",
+      "id": "style.ts:M44",
       "source": "src/style.ts",
-      "line": 72,
+      "line": 73,
       "function": "canonical",
       "operator": "if-true",
       "original": "typeof document === \"undefined\"",
@@ -147,9 +301,9 @@
       "detail": null
     },
     {
-      "id": "style.ts:M37",
+      "id": "style.ts:M45",
       "source": "src/style.ts",
-      "line": 72,
+      "line": 73,
       "function": "canonical",
       "operator": "if-false",
       "original": "typeof document === \"undefined\"",
@@ -158,9 +312,9 @@
       "detail": null
     },
     {
-      "id": "style.ts:M38",
+      "id": "style.ts:M46",
       "source": "src/style.ts",
-      "line": 72,
+      "line": 73,
       "function": "canonical",
       "operator": "binary-swap",
       "original": "===",
@@ -169,9 +323,9 @@
       "detail": null
     },
     {
-      "id": "style.ts:M39",
+      "id": "style.ts:M47",
       "source": "src/style.ts",
-      "line": 72,
+      "line": 73,
       "function": "canonical",
       "operator": "return-undefined",
       "original": "text",

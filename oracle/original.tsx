@@ -15,6 +15,16 @@ const GridView = ({ grid }: { readonly grid: Grid }) => (
 )
 
 export const subjects: Subjects = {
+  clickable: ({ root, callback }) => {
+    const reactRoot = createRoot(root)
+    const ref = { current: null as SVGSVGElement | null }
+    flushSync(() => {
+      reactRoot.render(
+        <HugeiconsIcon icon={iconOf("Home01Icon")} size={32} tabIndex={0} ref={ref} onClick={callback("onClick")} onKeyDown={callback("onKeyDown")} />
+      )
+    })
+    return { commands: { hasRef: () => ref.current === root.querySelector("svg") }, unmount: () => reactRoot.unmount() }
+  },
   icons: ({ root, params }) => {
     let grid = params as unknown as Grid
     const reactRoot = createRoot(root)

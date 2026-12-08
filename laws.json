@@ -63,10 +63,17 @@
       "tests": 9,
       "passed": 9,
       "failed": 0
+    },
+    {
+      "id": "hugeicons.ref-and-events",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
     }
   ],
-  "tests": 81,
-  "passed": 81,
+  "tests": 90,
+  "passed": 90,
   "failed": 0,
   "failures": []
 }

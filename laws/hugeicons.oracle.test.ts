@@ -108,6 +108,7 @@ const names: ReadonlyArray<readonly [string, string]> = [
   ["aria-label", "aria-label"],
   ["data-slot", "data-slot"],
   ["xlinkHref", "xlink:href"],
+  ["htmlFor", "for"],
   ["crossOrigin", "crossorigin"],
   ["xlinkActuate", "xlink:actuate"],
   ["xlinkArcrole", "xlink:arcrole"],
@@ -131,7 +132,7 @@ oracleProperty<NameHistory, Record<string, string>>({
   law: {
     statement: "A prop given to the icon is written on the svg under the attribute name React 19 gives it, with the value as text.",
     authority: "React 19.2.8 rendering @hugeicons/react 1.1.9, recorded in the characterization tests and in ORACLE.md.",
-    limits: "Twenty-one names, string values."
+    limits: "Twenty-two names, string values."
   },
   owns: ["src/attributes.ts"],
   histories: {
@@ -382,14 +383,14 @@ const kinds = ["string", "number", "true", "false", "null", "undefined", "nan"] 
 const valueOf = (kind: (typeof kinds)[number]): unknown =>
   kind === "string" ? "s" : kind === "number" ? 3 : kind === "true" ? true : kind === "false" ? false : kind === "null" ? null : kind === "nan" ? Number.NaN : undefined
 
-const valueNames: ReadonlyArray<readonly [string, "text" | "tag"]> = [
+const valueNames: ReadonlyArray<readonly [string, "text" | "tag" | "plain"]> = [
   ["aria-hidden", "text"],
   ["data-x", "text"],
   ["focusable", "text"],
   ["draggable", "text"],
   ["hidden", "tag"],
-  ["role", "plain"] as never,
-  ["id", "plain"] as never
+  ["role", "plain"],
+  ["id", "plain"]
 ]
 
 interface ValueHistory {
@@ -401,7 +402,7 @@ oracleProperty<ValueHistory, string | null>({
   id: "hugeicons.attribute-values",
   law: {
     statement:
-      "A string is written as it is and a number as its text; null and undefined write nothing; a boolean is written as true or false text for aria-*, data-*, focusable and draggable, as an empty attribute (true) or nothing (false) for hidden, and nothing for any other name.",
+      "A string is written as it is and a number as its text; NaN is written as NaN; null and undefined write nothing; a boolean is written as true or false text for aria-*, data-*, focusable and draggable, as an empty attribute for hidden when it is true, a non-empty string or a number, and nothing otherwise, and nothing for any other name.",
     authority: "React 19.2.8 rendering @hugeicons/react 1.1.9; the oracle compares the same props with the original.",
     limits: "Seven names and the seven value kinds."
   },
@@ -414,11 +415,12 @@ oracleProperty<ValueHistory, string | null>({
   },
   model: (plan) => {
     const [, how] = valueNames[plan.name] ?? ["", "plain"]
+    if (how === "tag") return plan.kind === "string" || plan.kind === "number" || plan.kind === "true" ? "" : null
     if (plan.kind === "string") return "s"
     if (plan.kind === "number") return "3"
-    if (plan.kind === "null" || plan.kind === "undefined" || plan.kind === "nan") return null
+    if (plan.kind === "nan") return "NaN"
+    if (plan.kind === "null" || plan.kind === "undefined") return null
     if (how === "text") return plan.kind
-    if (how === "tag") return plan.kind === "true" ? "" : null
     return null
   },
   driver: (plan, observe) => {
@@ -438,11 +440,11 @@ oracleProperty<ValueHistory, string | null>({
   ]
 })
 
-type StyleKind = "text" | "padded" | "empty" | "null" | "zero" | "five" | "yes"
+type StyleKind = "text" | "padded" | "empty" | "null" | "zero" | "five" | "yes" | "important"
 
-const styleKinds: ReadonlyArray<StyleKind> = ["text", "padded", "empty", "null", "zero", "five", "yes"]
+const styleKinds: ReadonlyArray<StyleKind> = ["text", "padded", "empty", "null", "zero", "five", "yes", "important"]
 
-const texts = { marginTop: "1em", opacity: "0.5", "--x": "1em", "--myVar": "1em", flexGrow: "1.5" } as const
+const texts = { marginTop: "1em", opacity: "0.5", "--x": "1em", "--myVar": "1em", flexGrow: "1.5", cssFloat: "left" } as const
 
 const styleValueOf = (kind: StyleKind, property: keyof typeof texts): unknown =>
   kind === "text"
@@ -457,14 +459,16 @@ const styleValueOf = (kind: StyleKind, property: keyof typeof texts): unknown =>
             ? 0
             : kind === "five"
               ? 5
-              : true
+              : kind === "important"
+                ? `${texts[property]} !important`
+                : true
 
 interface StyleValueHistory {
-  readonly property: "marginTop" | "opacity" | "--x" | "--myVar" | "flexGrow"
+  readonly property: "marginTop" | "opacity" | "--x" | "--myVar" | "flexGrow" | "cssFloat"
   readonly kind: StyleKind
 }
 
-const styleProperties = { marginTop: "margin-top", opacity: "opacity", "--x": "--x", "--myVar": "--myVar", flexGrow: "flex-grow" } as const
+const styleProperties = { marginTop: "margin-top", opacity: "opacity", "--x": "--x", "--myVar": "--myVar", flexGrow: "flex-grow", cssFloat: "float" } as const
 
 oracleProperty<StyleValueHistory, string>({
   id: "hugeicons.style-values",
@@ -472,14 +476,14 @@ oracleProperty<StyleValueHistory, string>({
     statement:
       "A style string is written trimmed; empty, null and boolean values write nothing; a number is written with px unless the property is unitless or a custom property, where it is written bare.",
     authority: "React 19.2.8 style handling, seen through @hugeicons/react 1.1.9.",
-    limits: "Five properties and seven value kinds; reads back through the style declaration."
+    limits: "Six properties and eight value kinds; reads back through the style declaration."
   },
   owns: ["src/style.ts"],
   histories: {
     arbitrary: fc.record({
-      property: fc.constantFrom("marginTop", "opacity", "--x", "--myVar", "flexGrow"),
+      property: fc.constantFrom("marginTop", "opacity", "--x", "--myVar", "flexGrow", "cssFloat"),
       kind: fc.constantFrom(...styleKinds)
-    }),
+    }).filter((plan) => !(plan.kind === "important" && plan.property.startsWith("--"))),
     runs: 80,
     fixedSeeds: [1, 2],
     fixed: [{ name: "custom five", history: { property: "--x", kind: "five" } }]
@@ -487,6 +491,8 @@ oracleProperty<StyleValueHistory, string>({
   model: (plan) => {
     const bare = plan.property === "opacity" || plan.property === "--x" || plan.property === "--myVar" || plan.property === "flexGrow"
     if (plan.kind === "text" || plan.kind === "padded") return texts[plan.property]
+    if (plan.kind === "zero" && plan.property === "cssFloat") return ""
+    if (plan.kind === "five" && plan.property === "cssFloat") return ""
     if (plan.kind === "zero") return bare ? "0" : "0px"
     if (plan.kind === "five") return bare ? "5" : "5px"
     return ""
@@ -543,6 +549,91 @@ oracleProperty<AltHistory, string>({
       law: "alt icon",
       history: { fixed: "alt shown" },
       corrupt: (trace) => trace.map((each) => ({ ...each, value: "main" }))
+    }
+  ]
+})
+
+const handlerEvents: ReadonlyArray<readonly [string, string, () => Event]> = [
+  ["onClick", "click", () => new MouseEvent("click", { bubbles: true })],
+  ["onDoubleClick", "dblclick", () => new MouseEvent("dblclick", { bubbles: true })],
+  ["onKeyDown", "keydown", () => new KeyboardEvent("keydown", { key: "a", bubbles: true })],
+  ["onKeyUp", "keyup", () => new KeyboardEvent("keyup", { key: "a", bubbles: true })],
+  ["onPointerDown", "pointerdown", () => new MouseEvent("pointerdown", { bubbles: true })],
+  ["onPointerUp", "pointerup", () => new MouseEvent("pointerup", { bubbles: true })],
+  ["onContextMenu", "contextmenu", () => new MouseEvent("contextmenu", { bubbles: true })],
+  ["onMouseDown", "mousedown", () => new MouseEvent("mousedown", { bubbles: true })],
+  ["onMouseUp", "mouseup", () => new MouseEvent("mouseup", { bubbles: true })],
+  ["onPointerCancel", "pointercancel", () => new MouseEvent("pointercancel", { bubbles: true })],
+  ["onPointerEnter", "pointerenter", () => new MouseEvent("pointerenter")],
+  ["onPointerLeave", "pointerleave", () => new MouseEvent("pointerleave")],
+  ["onFocus", "focus", () => new FocusEvent("focus")],
+  ["onBlur", "blur", () => new FocusEvent("blur")]
+]
+
+interface WiringHistory {
+  readonly ref: "none" | "object" | "function"
+  readonly handlers: ReadonlyArray<number>
+  readonly fire: ReadonlyArray<number>
+}
+
+interface Wiring {
+  readonly calls: ReadonlyArray<string>
+  readonly refSet: boolean
+  readonly refAfterUnmount: boolean | null
+}
+
+oracleProperty<WiringHistory, Wiring>({
+  id: "hugeicons.ref-and-events",
+  law: {
+    statement:
+      "A handler prop is called once for each event of its kind sent to the svg or to an element inside it, in the order sent, and never for another kind; a ref receives the svg at mount and null at unmount.",
+    authority: "React 19.2.8 rendering @hugeicons/react 1.1.9 (ref and the handler props of ...rest).",
+    limits: "Fourteen handler props (not pointermove, which the host delivers a frame later), events sent from script; handlers get a plain payload, not React's event."
+  },
+  owns: ["src/icon.ts"],
+  histories: {
+    arbitrary: fc.record({
+      ref: fc.constantFrom("none", "object", "function"),
+      handlers: fc.uniqueArray(fc.integer({ min: 0, max: handlerEvents.length - 1 }), { maxLength: 4 }),
+      fire: fc.array(fc.integer({ min: 0, max: handlerEvents.length - 1 }), { maxLength: 5 })
+    }),
+    runs: 40,
+    fixedSeeds: [1, 2],
+    fixed: [{ name: "click and ref", history: { ref: "object", handlers: [0], fire: [0, 2, 0] } }]
+  },
+  model: (plan) => ({
+    calls: plan.fire.filter((index) => plan.handlers.includes(index)).map((index) => handlerEvents[index]?.[0] ?? ""),
+    refSet: plan.ref !== "none",
+    refAfterUnmount: plan.ref === "none" ? null : false
+  }),
+  driver: (plan, observe) => {
+    observeOrThrown(observe, "wiring", () => {
+      const calls: Array<string> = []
+      const object: { current: Element | null } = { current: null }
+      const props: Record<string, unknown> = {}
+      for (const index of plan.handlers) props[handlerEvents[index]?.[0] ?? ""] = () => void calls.push(handlerEvents[index]?.[0] ?? "")
+      if (plan.ref === "object") props.ref = object
+      let functionRef: Element | null = null
+      if (plan.ref === "function") props.ref = (node: Element | null) => void (functionRef = node)
+      const svg = renderSvg([["path", { d: "M0" }]], props)
+      const refSet = plan.ref === "object" ? object.current === svg : plan.ref === "function" ? functionRef === svg : false
+      for (const index of plan.fire) {
+        const own = ["pointerenter", "pointerleave", "focus", "blur"].includes(handlerEvents[index]?.[1] ?? "")
+        const target = own || index % 2 === 0 ? svg : (svg.firstElementChild ?? svg)
+        target.dispatchEvent(handlerEvents[index]?.[2]() as Event)
+      }
+      dispose()
+      const refAfterUnmount = plan.ref === "object" ? object.current !== null : plan.ref === "function" ? functionRef !== null : null
+      return { calls, refSet, refAfterUnmount }
+    })
+  },
+  check: (_plan, observations, expected) => differs("wiring", "ref and events", observations[0]?.value, expected) ?? pass,
+  calibrations: [
+    {
+      name: "no calls",
+      law: "ref and events",
+      history: { fixed: "click and ref" },
+      corrupt: (trace) => trace.map((each) => ({ ...each, value: { ...(each.value as object), calls: [] } }))
     }
   ]
 })
