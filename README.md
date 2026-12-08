@@ -60,6 +60,16 @@ It is a view function and not an Effect UI component on purpose: it has no state
 - A caller that chains `.style(...)` or `.class(...)` on the returned builder gets Effect UI's rules: `.style()` replaces the style the port wrote, `.class()` appends. Pass them as props instead.
 - `xlinkHref` and the other `xlink*` and `xml*` attributes are written with `setAttribute("xlink:href", ...)`, React uses the XLink namespace. The attribute name in markup is the same.
 
+## Numbers
+
+- Gate 1: 49 characterization tests (42 counted by parity, `it.each` rows included), run against `@hugeicons/react` 1.1.9 first, then the byte-identical file against the port. `test/style.test.ts` and `test/production.smoke.test.ts` are port-only.
+- Gate 2: every one of the 13,556 exports of `@hugeicons/core-free-icons` 4.2.3 (5,439 distinct objects, 5,421 distinct by content; the rest are `XIcon` and `XFreeIcons` names) at 13 prop variants (176,228 renderings), the 1,208 exports that have an opacity, a fill, a transform, a fill rule or a tag other than path at all 15 variants (18,120), props changed over time, and 25 generated sequences of prop changes: 0 mismatches, compared as normalized DOM with class and style, as the serialized SVG of every icon, and as exact `innerHTML` (attribute order) on fresh mounts.
+- Gate 3: 9 laws, 9 models, 156 of 170 mutants killed (91.8%). The 14 survivors are equivalent or unobservable from the laws: values that `attrs` drops anyway, the server-rendering branch of the style code (covered by `test/style.test.ts`, which the gap check does not run) and the vendor-prefix branches.
+- Gate 5: the port is 4% to 9% slower to mount (6.15 against 5.90 ms for one icon, 25.7 against 24.2 ms for 1,000, 28.6 against 26.2 ms for 1,000 with props) and equal on updates; its minimal consumer bundle is 63.3 kB gzip against 59.6 kB (the Effect UI runtime is larger than React's DOM path for this case). See [BENCH.md](BENCH.md).
+- Source: 287 lines by `bun run loc`.
+
+Commit messages of this repository end with the line `Generated with Claude Code`.
+
 ## Proof
 
 Every number below is written by a script in this repository; the command is in the report it names.
