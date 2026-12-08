@@ -75,7 +75,7 @@ Measured on the original and the port in Chromium (the review's probes, `review-
 
 ## Numbers
 
-- Gate 1: 61 characterization tests (`it.each` rows counted), run against `@hugeicons/react` 1.1.9 first, then the byte-identical file against the port. `test/style.test.ts` and `test/production.smoke.test.ts` are port-only.
+- Gate 1: 61 characterization tests (`it.each` rows counted; 54 counted by parity), run against `@hugeicons/react` 1.1.9 first, then the byte-identical file against the port. `test/style.test.ts` and `test/production.smoke.test.ts` are port-only.
 - Gate 2: all 13,556 exports of `@hugeicons/core-free-icons` 4.2.3 (5,439 distinct objects, 5,421 distinct by content) at 16 prop variants (216,896 renderings), the 1,208 exports with an opacity, fill, transform, fill rule or a non-path tag at all 18 variants (21,744), props changed over time, 25 generated sequences of prop changes, and a click, key and ref scenario: compared as normalized DOM with class and style, as the serialized SVG of every icon, and as exact `innerHTML` (attribute order) for every chunk of every variant on fresh mounts. See ORACLE.md for the mismatch count.
 - Gate 3: 10 laws, 10 models, 203 of 231 mutants killed (87.9%). Survivors are equivalent or unobservable from the laws: attributes whose value `attrs` drops anyway, the server-rendering branch of the style code (covered by `test/style.test.ts`, which the gap check does not run), a ref swapped through a prop change, and vendor-prefix branches.
 - Gate 5: the port is 5% to 11% slower on mount and 6% slower on update, and its minimal consumer bundle is 67.2 kB gzip against 59.6 kB (the ref mount pulls more of Effect UI in). See [BENCH.md](BENCH.md).
