@@ -1,0 +1,809 @@
+{
+  "upstreamDir": "characterization",
+  "portDir": "test",
+  "overridesFile": "parity.overrides.json",
+  "totals": {
+    "upstreamFiles": 1,
+    "upstreamTests": 42,
+    "ported": 42,
+    "adapted": 0,
+    "notApplicable": 0,
+    "notExposed": 0,
+    "missing": 0,
+    "skippedUpstream": 0,
+    "fewerExpectsWithReason": 0,
+    "extraPortTests": 1,
+    "pairedUpstreamLines": 401,
+    "pairedUnchangedLines": 401,
+    "problems": 0
+  },
+  "problems": [],
+  "files": [
+    {
+      "file": "characterization/hugeicons.test.tsx",
+      "portFile": "test/hugeicons.test.tsx",
+      "tests": [
+        {
+          "describes": [
+            "HugeiconsIcon defaults"
+          ],
+          "title": "renders one svg in the SVG namespace with the default attributes",
+          "occurrence": 0,
+          "upstreamLine": 59,
+          "portLine": 59,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon defaults"
+          ],
+          "title": "renders each icon element as a child in the SVG namespace with camelCase names turned into SVG names",
+          "occurrence": 0,
+          "upstreamLine": 74,
+          "portLine": 74,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon defaults"
+          ],
+          "title": "never writes the key of an icon element as an attribute",
+          "occurrence": 0,
+          "upstreamLine": 92,
+          "portLine": 92,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon defaults"
+          ],
+          "title": "puts the elements with an opacity before the others, in the order the sort gives",
+          "occurrence": 0,
+          "upstreamLine": 97,
+          "portLine": 97,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon defaults"
+          ],
+          "title": "does not change the icon array it is given",
+          "occurrence": 0,
+          "upstreamLine": 107,
+          "portLine": 107,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon defaults"
+          ],
+          "title": "renders rect, circle and ellipse elements as they are",
+          "occurrence": 0,
+          "upstreamLine": 113,
+          "portLine": 113,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon defaults"
+          ],
+          "title": "renders nothing inside the svg for an empty icon",
+          "occurrence": 0,
+          "upstreamLine": 118,
+          "portLine": 118,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon size, class and style"
+          ],
+          "title": "sets width and height from a number",
+          "occurrence": 0,
+          "upstreamLine": 125,
+          "portLine": 125,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon size, class and style"
+          ],
+          "title": "sets width and height from a string",
+          "occurrence": 0,
+          "upstreamLine": 130,
+          "portLine": 130,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon size, class and style"
+          ],
+          "title": "uses 24 when size is undefined",
+          "occurrence": 0,
+          "upstreamLine": 135,
+          "portLine": 135,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon size, class and style"
+          ],
+          "title": "sets the class from className",
+          "occurrence": 0,
+          "upstreamLine": 140,
+          "portLine": 140,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon size, class and style"
+          ],
+          "title": "renders an inline style with units, unitless numbers and custom properties",
+          "occurrence": 0,
+          "upstreamLine": 145,
+          "portLine": 145,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 8,
+          "portExpects": 8,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon size, class and style"
+          ],
+          "title": "leaves out style values that are null, undefined or empty",
+          "occurrence": 0,
+          "upstreamLine": 163,
+          "portLine": 163,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon size, class and style"
+          ],
+          "title": "writes no style attribute when no style is given",
+          "occurrence": 0,
+          "upstreamLine": 168,
+          "portLine": 168,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon attributes passed through"
+          ],
+          "title": "passes aria-hidden, aria-label, role and focusable",
+          "occurrence": 0,
+          "upstreamLine": 175,
+          "portLine": 175,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon attributes passed through"
+          ],
+          "title": "writes focusable false as the text false",
+          "occurrence": 0,
+          "upstreamLine": 185,
+          "portLine": 185,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon attributes passed through"
+          ],
+          "title": "writes boolean aria and data values as text",
+          "occurrence": 0,
+          "upstreamLine": 190,
+          "portLine": 190,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon attributes passed through"
+          ],
+          "title": "passes data attributes, id and tabIndex",
+          "occurrence": 0,
+          "upstreamLine": 200,
+          "portLine": 200,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon attributes passed through"
+          ],
+          "title": "turns SVG presentation props into hyphenated attributes on the svg",
+          "occurrence": 0,
+          "upstreamLine": 210,
+          "portLine": 210,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon attributes passed through"
+          ],
+          "title": "lets a passed fill, viewBox, width and height replace the defaults",
+          "occurrence": 0,
+          "upstreamLine": 232,
+          "portLine": 232,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon attributes passed through"
+          ],
+          "title": "leaves out props that are undefined, null or false",
+          "occurrence": 0,
+          "upstreamLine": 237,
+          "portLine": 237,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon stroke width"
+          ],
+          "title": "writes no stroke attributes on the svg when strokeWidth is not given",
+          "occurrence": 0,
+          "upstreamLine": 246,
+          "portLine": 246,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon stroke width"
+          ],
+          "title": "writes strokeWidth and stroke on the svg and on every icon element",
+          "occurrence": 0,
+          "upstreamLine": 252,
+          "portLine": 252,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon stroke width"
+          ],
+          "title": "scales strokeWidth with absoluteStrokeWidth",
+          "occurrence": 0,
+          "upstreamLine": 259,
+          "portLine": 259,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon stroke width"
+          ],
+          "title": "writes strokeWidth zero",
+          "occurrence": 0,
+          "upstreamLine": 265,
+          "portLine": 265,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon stroke width"
+          ],
+          "title": "writes stroke on a filled icon element too",
+          "occurrence": 0,
+          "upstreamLine": 270,
+          "portLine": 270,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon colors"
+          ],
+          "title": "sets color on the svg",
+          "occurrence": 0,
+          "upstreamLine": 277,
+          "portLine": 277,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon colors"
+          ],
+          "title": "prefers primaryColor over color",
+          "occurrence": 0,
+          "upstreamLine": 282,
+          "portLine": 282,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon colors"
+          ],
+          "title": "colors the strokes of a stroke icon with secondaryColor",
+          "occurrence": 0,
+          "upstreamLine": 287,
+          "portLine": 287,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon colors"
+          ],
+          "title": "colors the fills of a filled icon with secondaryColor",
+          "occurrence": 0,
+          "upstreamLine": 294,
+          "portLine": 294,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon colors"
+          ],
+          "title": "keeps the opacity of a secondary element, and drops it with disableSecondaryOpacity",
+          "occurrence": 0,
+          "upstreamLine": 301,
+          "portLine": 301,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon altIcon"
+          ],
+          "title": "shows altIcon when showAlt is true",
+          "occurrence": 0,
+          "upstreamLine": 311,
+          "portLine": 311,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon altIcon"
+          ],
+          "title": "shows icon when showAlt is false",
+          "occurrence": 0,
+          "upstreamLine": 316,
+          "portLine": 316,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon altIcon"
+          ],
+          "title": "shows icon when showAlt is true and there is no altIcon",
+          "occurrence": 0,
+          "upstreamLine": 321,
+          "portLine": 321,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon with icons of @hugeicons/core-free-icons"
+          ],
+          "title": "renders %s with one child per icon element",
+          "occurrence": 0,
+          "upstreamLine": 328,
+          "portLine": 328,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 16,
+          "portExpects": 16,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon with icons of @hugeicons/core-free-icons"
+          ],
+          "title": "renders the secondary path of a two-tone icon first with its opacity",
+          "occurrence": 0,
+          "upstreamLine": 343,
+          "portLine": 343,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon with icons of @hugeicons/core-free-icons"
+          ],
+          "title": "renders the fill rule of an icon as fill-rule and clip-rule",
+          "occurrence": 0,
+          "upstreamLine": 349,
+          "portLine": 349,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon over time"
+          ],
+          "title": "shows new attributes and a new icon when its props change, and removes what is gone",
+          "occurrence": 0,
+          "upstreamLine": 359,
+          "portLine": 359,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 5,
+          "portExpects": 5,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon over time"
+          ],
+          "title": "removes the stroke width when strokeWidth goes away",
+          "occurrence": 0,
+          "upstreamLine": 370,
+          "portLine": 370,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 3,
+          "portExpects": 3,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon over time"
+          ],
+          "title": "replaces the style when it changes",
+          "occurrence": 0,
+          "upstreamLine": 378,
+          "portLine": 378,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 2,
+          "portExpects": 2,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon over time"
+          ],
+          "title": "renders several icons side by side",
+          "occurrence": 0,
+          "upstreamLine": 386,
+          "portLine": 386,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        },
+        {
+          "describes": [
+            "HugeiconsIcon over time"
+          ],
+          "title": "removes the svg when it unmounts",
+          "occurrence": 0,
+          "upstreamLine": 396,
+          "portLine": 396,
+          "skippedUpstream": false,
+          "status": "ported",
+          "reason": null,
+          "concept": null,
+          "api": null,
+          "bodyChanged": false,
+          "upstreamExpects": 1,
+          "portExpects": 1,
+          "fewerExpectsReason": null
+        }
+      ],
+      "counts": {
+        "ported": 42,
+        "adapted": 0,
+        "not-applicable": 0,
+        "not-exposed": 0,
+        "missing": 0
+      },
+      "extraPortTests": 0,
+      "upstreamLines": 401,
+      "unchangedLines": 401,
+      "outsideChanged": false
+    }
+  ],
+  "supportFiles": [
+    {
+      "file": "characterization/arrange.ts",
+      "upstreamLines": 30,
+      "unchangedLines": 0
+    }
+  ],
+  "portOnlyFiles": [
+    {
+      "file": "test/production.smoke.test.ts",
+      "tests": 1
+    }
+  ]
+}

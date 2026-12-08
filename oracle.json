@@ -1,0 +1,1012 @@
+{
+  "chromium": "156.0.8078.4",
+  "options": {
+    "includeClass": true,
+    "includeStyle": true,
+    "generatedIds": [
+      ":r[0-9a-z]+:",
+      "«r[0-9a-z]+»",
+      "_r_[0-9a-z]+_"
+    ]
+  },
+  "ignore": [
+    {
+      "kind": "attribute",
+      "name": "style",
+      "selector": "svg[style=\"\"]",
+      "reason": "React leaves an empty style attribute on an element whose style properties were all removed; the port has no attribute then, and the two draw the same"
+    }
+  ],
+  "builtInIgnore": [
+    {
+      "kind": "element",
+      "selector": "head, script, style, link, template, noscript",
+      "reason": "not rendered content"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "plain: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "plain: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "plain: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "plain: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "plain: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "plain: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "plain: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "plain: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "size16: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "size16: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "size16: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "size16: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "size16: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "size16: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "size16: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "size16: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "colors: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "colors: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "colors: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "colors: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "colors: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "colors: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "colors: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "colors: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "primary: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "primary: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "primary: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "primary: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "primary: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "primary: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "primary: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "primary: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "styled: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "styled: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "styled: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "styled: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "styled: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "styled: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "styled: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "styled: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "alt: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "alt: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "alt: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "alt: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "alt: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "alt: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "alt: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "alt: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "html: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "html: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "html: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "html: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "html: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "html: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "html: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "html: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "everything: icons 0 to 1699",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "everything: icons 1700 to 3399",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "everything: icons 3400 to 5099",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "everything: icons 5100 to 6799",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "everything: icons 6800 to 8499",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "everything: icons 8500 to 10199",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "everything: icons 10200 to 11899",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "everything: icons 11900 to 13555",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 0,
+      "stepsCompared": 0,
+      "mismatch": null
+    },
+    {
+      "name": "plain: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "size16: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "sizeText: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "accessible: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "stroke: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "strokeAbsolute: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "colors: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "primary: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "styled: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "alt: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "altHidden: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "booleans: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "overrides: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "html: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "everything: the 1208 icons with an opacity, fill, transform, fill rule or a tag other than path",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 1,
+      "stepsCompared": 1,
+      "mismatch": null
+    },
+    {
+      "name": "props change over time on 60 icons",
+      "subject": "icons",
+      "clock": "real",
+      "steps": 16,
+      "stepsCompared": 16,
+      "mismatch": null
+    }
+  ],
+  "generated": [
+    {
+      "name": "random changes of props on 40 icons",
+      "subject": "icons",
+      "clock": "real",
+      "seed": 20261208,
+      "path": null,
+      "sequencesRequested": 25,
+      "sequencesRun": 25,
+      "longestSequence": 8,
+      "stepsCompared": 110,
+      "shrinks": 0,
+      "counterexample": null,
+      "mismatch": null
+    }
+  ],
+  "problems": [],
+  "totals": {
+    "handWritten": 120,
+    "generatedSequences": 25,
+    "stepsCompared": 154,
+    "mismatches": 0
+  }
+}
