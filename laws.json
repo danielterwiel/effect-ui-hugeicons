@@ -1,0 +1,72 @@
+{
+  "files": 1,
+  "properties": [
+    {
+      "id": "hugeicons.stroke-width",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hugeicons.element-order",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hugeicons.attribute-names",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hugeicons.style-units",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hugeicons.defaults",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hugeicons.two-tone",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hugeicons.attribute-values",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hugeicons.style-values",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "id": "hugeicons.alt-icon",
+      "file": "laws/hugeicons.oracle.test.ts",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    }
+  ],
+  "tests": 81,
+  "passed": 81,
+  "failed": 0,
+  "failures": []
+}

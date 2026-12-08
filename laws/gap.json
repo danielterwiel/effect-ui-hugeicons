@@ -1,4 +1,4 @@
 {
-  "sources": ["src/index.ts"],
+  "sources": ["src/icon.ts", "src/attributes.ts", "src/style.ts"],
   "seed": 1
 }

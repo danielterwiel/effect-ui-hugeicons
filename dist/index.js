@@ -214,7 +214,6 @@ var attributesOf = (record) => {
 	if (style !== void 0) out.style = style;
 	return out;
 };
-Object.keys(renamed);
 // src/icon.ts
 var defaultAttributes = {
 	xmlns: "http://www.w3.org/2000/svg",

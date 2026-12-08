@@ -150,5 +150,3 @@ export const attributesOf = (record: Readonly<Record<string, unknown>>): Record<
   if (style !== undefined) out.style = style
   return out
 }
-
-export const svgAttributeNames = Object.keys(renamed)
