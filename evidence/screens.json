@@ -1,0 +1,75 @@
+{
+  "pairs": [
+    {
+      "state": "initial",
+      "original": "initial.original.png",
+      "port": "initial.port.png",
+      "diff": "initial.diff.png",
+      "width": 700,
+      "height": 520,
+      "differentPixels": 0,
+      "percent": 0,
+      "sizeMismatch": false,
+      "allowedPercent": 0,
+      "allowedReason": null,
+      "withinAllowance": true
+    },
+    {
+      "state": "after the toggle",
+      "original": "after-the-toggle.original.png",
+      "port": "after-the-toggle.port.png",
+      "diff": "after-the-toggle.diff.png",
+      "width": 700,
+      "height": 520,
+      "differentPixels": 0,
+      "percent": 0,
+      "sizeMismatch": false,
+      "allowedPercent": 0,
+      "allowedReason": null,
+      "withinAllowance": true
+    },
+    {
+      "state": "toggled twice",
+      "original": "toggled-twice.original.png",
+      "port": "toggled-twice.port.png",
+      "diff": "toggled-twice.diff.png",
+      "width": 700,
+      "height": 520,
+      "differentPixels": 0,
+      "percent": 0,
+      "sizeMismatch": false,
+      "allowedPercent": 0,
+      "allowedReason": null,
+      "withinAllowance": true
+    },
+    {
+      "state": "narrow page",
+      "original": "narrow-page.original.png",
+      "port": "narrow-page.port.png",
+      "diff": "narrow-page.diff.png",
+      "width": 420,
+      "height": 600,
+      "differentPixels": 0,
+      "percent": 0,
+      "sizeMismatch": false,
+      "allowedPercent": 0,
+      "allowedReason": null,
+      "withinAllowance": true
+    }
+  ],
+  "problems": [],
+  "worst": {
+    "state": "initial",
+    "original": "initial.original.png",
+    "port": "initial.port.png",
+    "diff": "initial.diff.png",
+    "width": 700,
+    "height": 520,
+    "differentPixels": 0,
+    "percent": 0,
+    "sizeMismatch": false,
+    "allowedPercent": 0,
+    "allowedReason": null,
+    "withinAllowance": true
+  }
+}
