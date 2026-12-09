@@ -29,12 +29,8 @@
         "vitest": "4.1.12",
       },
       "peerDependencies": {
-        "@hugeicons/core-free-icons": "4.2.3",
         "effect": "4.2.1",
       },
-      "optionalPeers": [
-        "@hugeicons/core-free-icons",
-      ],
     },
   },
   "packages": {

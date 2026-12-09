@@ -2,7 +2,7 @@
   "name": "effect-ui-hugeicons",
   "version": "0.0.0",
   "private": true,
-  "description": "An Effect UI counterpart of @hugeicons/react 1.1.9: HugeiconsIcon as a view function over the icon data of @hugeicons/core-free-icons.",
+  "description": "An Effect UI counterpart of @hugeicons/react 1.1.9: HugeiconsIcon as a view function over icon data that the consumer brings, such as @hugeicons/core-free-icons.",
   "license": "MIT",
   "type": "module",
   "packageManager": "bun@1.4.5",
@@ -41,8 +41,7 @@
     "gap": "node scripts/gap.ts"
   },
   "peerDependencies": {
-    "effect": "4.2.1",
-    "@hugeicons/core-free-icons": "4.2.3"
+    "effect": "4.2.1"
   },
   "devDependencies": {
     "@hugeicons/core-free-icons": "4.2.3",
@@ -67,10 +66,5 @@
     "typescript": "7.0.2",
     "vite": "8.3.5",
     "vitest": "4.1.12"
-  },
-  "peerDependenciesMeta": {
-    "@hugeicons/core-free-icons": {
-      "optional": true
-    }
   }
 }
