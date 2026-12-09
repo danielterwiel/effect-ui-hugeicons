@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "effect-ui-template",
+      "name": "@danielterwiel/effect-ui-hugeicons",
       "devDependencies": {
         "@hugeicons/core-free-icons": "4.2.3",
         "@hugeicons/react": "1.1.9",
